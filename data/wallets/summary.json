@@ -1,15 +1,15 @@
 {
-  "as_of_ts": "2026-12-29T22:53:07Z",
+  "as_of_ts": "2026-12-29T23:23:07Z",
   "counts": {
-    "eligible": 525,
-    "skipped_trades": 268,
+    "eligible": 549,
+    "skipped_trades": 237,
     "tokens_failed": 0,
     "tokens_tracked": 7,
     "top": 25,
-    "trades_new": 682,
-    "trades_previous": 3981,
-    "trades_total": 4663,
-    "wallets_seen": 1867
+    "trades_new": 639,
+    "trades_previous": 4663,
+    "trades_total": 5302,
+    "wallets_seen": 1976
   },
   "method": "observed_pool_trades_v1",
   "note": "Profit is estimated only from buys and sells visible in observed pools. Trades before monitoring started can be missing, so the leaderboard is experimental and not financial advice.",
@@ -335,7 +335,7 @@
       "wallet_id": "bsc:0x88ddc19cca79370dba370f87d75463f1a584c620"
     }
   ],
-  "run_id": "20261229T225307Z",
+  "run_id": "20261229T232307Z",
   "status": "ok",
   "top_wallets": [
     {
@@ -472,32 +472,13 @@
       "win_rate_pct": null
     },
     {
-      "best_token_symbol": "SOLC",
-      "buys": 2,
-      "chain": "solana",
-      "closed_positions": 0,
-      "confidence": "low",
-      "last_active_ts": "2026-12-29T22:13:55Z",
-      "rank": 8,
-      "realized_pnl_usd": 0.0,
-      "roi_pct": 10.29,
-      "sells": 0,
-      "status": "profitable",
-      "tokens_seen": 1,
-      "total_pnl_usd": 1083.2655,
-      "unrealized_pnl_usd": 1083.2655,
-      "wallet": "B2NLwrSjtrATegEGYwjysgmHM9vnhhCGsvV74JQDYTVi",
-      "wallet_id": "solana:B2NLwrSjtrATegEGYwjysgmHM9vnhhCGsvV74JQDYTVi",
-      "win_rate_pct": null
-    },
-    {
       "best_token_symbol": "GMC",
       "buys": 1,
       "chain": "bsc",
       "closed_positions": 1,
       "confidence": "low",
       "last_active_ts": "2026-12-29T21:34:04Z",
-      "rank": 9,
+      "rank": 8,
       "realized_pnl_usd": 921.081,
       "roi_pct": 72.24,
       "sells": 1,
@@ -508,6 +489,25 @@
       "wallet": "0x6281899233bdabb0713c12672d769d7dbf00d1e3",
       "wallet_id": "bsc:0x6281899233bdabb0713c12672d769d7dbf00d1e3",
       "win_rate_pct": 100.0
+    },
+    {
+      "best_token_symbol": "SOLC",
+      "buys": 2,
+      "chain": "solana",
+      "closed_positions": 0,
+      "confidence": "low",
+      "last_active_ts": "2026-12-29T22:13:55Z",
+      "rank": 9,
+      "realized_pnl_usd": 0.0,
+      "roi_pct": 8.36,
+      "sells": 0,
+      "status": "profitable",
+      "tokens_seen": 1,
+      "total_pnl_usd": 880.162,
+      "unrealized_pnl_usd": 880.162,
+      "wallet": "B2NLwrSjtrATegEGYwjysgmHM9vnhhCGsvV74JQDYTVi",
+      "wallet_id": "solana:B2NLwrSjtrATegEGYwjysgmHM9vnhhCGsvV74JQDYTVi",
+      "win_rate_pct": null
     },
     {
       "best_token_symbol": "GMC",
@@ -651,12 +651,12 @@
       "last_active_ts": "2026-12-29T15:35:02Z",
       "rank": 17,
       "realized_pnl_usd": 0.0,
-      "roi_pct": 141.05,
+      "roi_pct": 147.78,
       "sells": 0,
       "status": "profitable",
       "tokens_seen": 1,
-      "total_pnl_usd": 641.748,
-      "unrealized_pnl_usd": 641.748,
+      "total_pnl_usd": 672.3891,
+      "unrealized_pnl_usd": 672.3891,
       "wallet": "8oR4TkQJDbP59HMBsRkxRFAW6hykfbRkh3bZwbuVh3n4",
       "wallet_id": "solana:8oR4TkQJDbP59HMBsRkxRFAW6hykfbRkh3bZwbuVh3n4",
       "win_rate_pct": null
