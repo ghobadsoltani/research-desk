@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,reason_code,reason_detail,requested_usd,max_size_usd,entry_ref_price_usd,stop_price_usd,tp_ladder,trailing_trigger_pct,trailing_stop_pct,remaining_daily_budget_usd,realized_pnl_usd,capital_verdict,reasons

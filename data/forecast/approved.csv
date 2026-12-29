@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,forecast_status,method,based_on_cases,min_cases,match_level,targets,peak_return_pct,time_to_peak_hours,exit_deadline_hours,confidence,calibrated,forecast_verdict,reasons

@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,reason_code,reason_detail,report_id,language,path,signals_count,top_signal,strategy_id,strategy_hash,report_verdict,reasons

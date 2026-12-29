@@ -1,0 +1,144 @@
+{
+  "approval": {
+    "approved": false,
+    "reason": "no_approval"
+  },
+  "disclaimer": "not financial advice",
+  "entry": {
+    "active_rules": [],
+    "experimental_notes": [
+      "No rule passed the time-split backtest, so entry weights stay experimental."
+    ],
+    "max_risk_flags": 2.0,
+    "min_score_to_signal": 50.0,
+    "validated_rule_ids": [],
+    "verdict_value": {
+      "fail": -1.0,
+      "pass": 1.0,
+      "unknown": 0.0,
+      "watch": 0.0
+    },
+    "veto_on_fail": [
+      "market",
+      "onchain",
+      "security",
+      "technical"
+    ],
+    "weights": {
+      "fundamental": 0.8,
+      "market": 1.2,
+      "narrative": 0.6,
+      "onchain": 1.0,
+      "security": 1.5,
+      "social": 0.7,
+      "technical": 1.0
+    }
+  },
+  "execution": {
+    "live_ready": false,
+    "note": "Research signal only. No order, wallet or exchange key is used. LIVE requires validated rules, operator approval of the current hash and all live gates.",
+    "paper_ready": false,
+    "research_only": true
+  },
+  "exit": {
+    "drawdown_exit_pct": 20.0,
+    "emergency_flags": [
+      "deployer_dump",
+      "honeypot",
+      "lp_unlocked",
+      "mint_active"
+    ],
+    "exit_actions": [
+      "HOLD",
+      "PARTIAL",
+      "FULL_SELL",
+      "EMERGENCY_EXIT"
+    ],
+    "exit_thresholds": {
+      "emergency": 90.0,
+      "full": 75.0,
+      "partial": 45.0
+    },
+    "initial_stop_pct": 12.0,
+    "never_lower_stop": true,
+    "tp_ladder": [
+      {
+        "fraction": 0.33,
+        "target_pct": 30.0
+      },
+      {
+        "fraction": 0.33,
+        "target_pct": 60.0
+      },
+      {
+        "fraction": 0.34,
+        "target_pct": 100.0
+      }
+    ],
+    "trailing_stop_pct": 9.0,
+    "trailing_trigger_pct": 18.0
+  },
+  "forecast_policy": {
+    "calibration_min_cases": 30.0,
+    "enabled": true,
+    "exit_deadline_percentile": 0.75,
+    "experimental": true,
+    "lookback_days": 45.0,
+    "method": "empirical_reference_cases_v1",
+    "min_cases": 10.0,
+    "peak_window": "7d",
+    "reference_universe": "watched",
+    "targets": [
+      {
+        "pct": 20.0,
+        "window": "72h"
+      },
+      {
+        "pct": 50.0,
+        "window": "7d"
+      },
+      {
+        "pct": 100.0,
+        "window": "7d"
+      }
+    ]
+  },
+  "generated_ts": "2026-12-29T05:36:38Z",
+  "guards": {
+    "btc_risk_off_pct": -1.0,
+    "kill_switch": false
+  },
+  "mode": "RESEARCH",
+  "regime": {
+    "as_of_ts": "2026-12-29T05:36:38Z",
+    "btc_24h_change_pct": 2.0175,
+    "btc_7d_change_pct": 7.4337,
+    "btc_dominance_pct": 54.4687,
+    "eth_24h_change_pct": 1.9743,
+    "fear_greed": 12.0,
+    "fear_greed_change_1d": -1.0,
+    "fear_greed_class": "Extreme Fear",
+    "market_cap_change_24h_pct": 0.023,
+    "observed_ts": "2026-12-29T05:38:30Z",
+    "reasons": [
+      "Fear & Greed 12.0 is at or below 20.0"
+    ],
+    "risk_regime": "risk_off",
+    "sol_24h_change_pct": 2.0776,
+    "stablecoin_change_1d_pct": 0.1384,
+    "stablecoin_change_7d_pct": 0.2269,
+    "status": "ok"
+  },
+  "run_id": "20261229T053638Z",
+  "schema": "research-desk-bot-strategy/v1",
+  "signals": [],
+  "size": {
+    "daily_loss_budget_usd": 300.0,
+    "max_liquidity_pct": 2.0,
+    "max_position_usd": 500.0,
+    "min_signal_score": 50.0
+  },
+  "status": "experimental",
+  "strategy_hash": "sha256:96b1bc1c931c32c86eca4d9bcb0504ce18d8df30f550e40fd8c59b008401c35e",
+  "strategy_id": "strat-v4-96b1bc1c931c"
+}

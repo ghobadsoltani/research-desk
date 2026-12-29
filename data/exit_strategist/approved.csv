@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,exit_score,exit_action,exit_fraction,peak_return_pct,current_drawdown_pct,stop_hit,tp_hit_count,emergency_flags,exit_verdict,reasons

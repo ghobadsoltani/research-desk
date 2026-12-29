@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,strategy_id,strategy_hash,strategy_version,strategy_status,universe,entry_rules,min_score,size_rules,exit_rules,guards,backtest_trades,backtest_net_return_pct,backtest_win_rate_pct,approval_state,strategy_verdict,reasons

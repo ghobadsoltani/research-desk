@@ -1,0 +1,15 @@
+{
+  "active": false,
+  "active_rule_ids": [],
+  "backtest_passed": false,
+  "cost_pct": 2.1,
+  "generated_ts": "2026-12-28T19:03:09Z",
+  "kill_switch": false,
+  "rules": [],
+  "run_id": "20261228T190309Z",
+  "splits": {
+    "test": 1,
+    "train": 1,
+    "validation": 1
+  }
+}

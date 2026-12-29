@@ -1,0 +1,76 @@
+{
+  "as_of_ts": "2026-12-29T05:37:06Z",
+  "bot_payload": "C:\\Users\\Administrator\\OpenBot\\Agents\\agent-d284ce88-5cc4-4439-ac19-53e8a75ee8da\\data\\strategy\\bot_payload.json",
+  "capital_manager": {
+    "approved": 0,
+    "rejected": 0
+  },
+  "collector": {
+    "approved": 16,
+    "rejected": 47
+  },
+  "exit_strategist": {
+    "approved": 0,
+    "rejected": 0
+  },
+  "fundamental": {
+    "approved": 5,
+    "rejected": 0
+  },
+  "llm_analyst": {
+    "approved": 0,
+    "rejected": 1
+  },
+  "market": {
+    "approved": 1,
+    "rejected": 4
+  },
+  "market_regime": {
+    "btc_24h_change_pct": 1.9611,
+    "fear_greed": 12.0,
+    "risk_regime": "risk_off",
+    "stablecoin_change_7d_pct": 0.2269,
+    "status": "ok"
+  },
+  "mode": "RESEARCH",
+  "narrative": {
+    "approved": 5,
+    "rejected": 0
+  },
+  "onchain": {
+    "approved": 0,
+    "rejected": 5
+  },
+  "reporter": {
+    "approved": 2,
+    "rejected": 0
+  },
+  "rule_status": "experimental",
+  "run_id": "20261229T053706Z",
+  "security": {
+    "approved": 0,
+    "rejected": 5
+  },
+  "signals": 0,
+  "social": {
+    "approved": 0,
+    "rejected": 5
+  },
+  "sources": [
+    "dexscreener",
+    "geckoterminal",
+    "geckoterminal_trending",
+    "goplus",
+    "birdeye"
+  ],
+  "strategy": {
+    "status": "experimental",
+    "strategy_hash": "sha256:96b1bc1c931c32c86eca4d9bcb0504ce18d8df30f550e40fd8c59b008401c35e",
+    "strategy_id": "strat-v4-96b1bc1c931c"
+  },
+  "technical": {
+    "approved": 0,
+    "rejected": 5
+  },
+  "validated_rule_ids": []
+}

@@ -1,0 +1,68 @@
+{
+  "as_of_ts": "2026-12-20T15:53:22Z",
+  "capital_manager": {
+    "approved": 0,
+    "rejected": 0
+  },
+  "collector": {
+    "approved": 49,
+    "rejected": 75
+  },
+  "exit_strategist": {
+    "approved": 0,
+    "rejected": 0
+  },
+  "fundamental": {
+    "approved": 7,
+    "rejected": 0
+  },
+  "llm_analyst": {
+    "approved": 1,
+    "rejected": 0
+  },
+  "market": {
+    "approved": 3,
+    "rejected": 4
+  },
+  "mode": "RESEARCH",
+  "narrative": {
+    "approved": 7,
+    "rejected": 0
+  },
+  "onchain": {
+    "approved": 4,
+    "rejected": 3
+  },
+  "reporter": {
+    "approved": 2,
+    "rejected": 0
+  },
+  "rule_status": "experimental",
+  "run_id": "20261220T155322Z",
+  "security": {
+    "approved": 2,
+    "rejected": 5
+  },
+  "signals": 1,
+  "social": {
+    "approved": 0,
+    "rejected": 7
+  },
+  "sources": [
+    "dexscreener",
+    "geckoterminal",
+    "geckoterminal_trending",
+    "goplus",
+    "birdeye"
+  ],
+  "strategy": {
+    "status": "experimental",
+    "strategy_hash": "sha256:55cf7dd4d760934c99c09131182cd26b92b542c44762ef9f20cbb61a3799b0bd",
+    "strategy_id": "strat-v3-55cf7dd4d760"
+  },
+  "technical": {
+    "approved": 5,
+    "rejected": 2
+  },
+  "validated_rule_ids": []
+}

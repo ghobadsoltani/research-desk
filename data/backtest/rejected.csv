@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,reason_code,reason_detail,rule_id,split,trades,gross_return_pct,net_return_pct,win_rate_pct,passed,reasons

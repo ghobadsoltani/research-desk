@@ -1,0 +1,36 @@
+{
+  "cases": 3,
+  "generated_ts": "2026-12-28T19:03:08Z",
+  "rules": [],
+  "run_id": "20261228T190308Z",
+  "tested": 0,
+  "windows": [
+    {
+      "cases": 3,
+      "complete_outcomes": 0,
+      "controls": 0,
+      "significant": 0,
+      "tested": 0,
+      "window": "24h",
+      "winners": 0
+    },
+    {
+      "cases": 3,
+      "complete_outcomes": 0,
+      "controls": 0,
+      "significant": 0,
+      "tested": 0,
+      "window": "72h",
+      "winners": 0
+    },
+    {
+      "cases": 3,
+      "complete_outcomes": 0,
+      "controls": 0,
+      "significant": 0,
+      "tested": 0,
+      "window": "7d",
+      "winners": 0
+    }
+  ]
+}

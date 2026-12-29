@@ -1,0 +1,311 @@
+# Architecture design config. No secrets live here; environment variable names only.
+version: 1
+
+runtime:
+  timezone: UTC
+  schedule_cron: "*/5 * * * *"
+  run_timeout_s: 120
+  as_of_lag_min: 1            # reject datapoints newer than the run snapshot
+  max_parallel_agents: 6
+  max_tokens_per_run: 5       # keyless APIs are ~10 calls/min; raise only with a paid plan
+
+chains: [solana, base, bsc]
+
+token_age:
+  min_min: 10
+  max_min: 20160              # 14 days (new-token universe)
+
+discovery:
+  established:                # Phase 6: second universe for older, established coins
+    enabled: true
+    min_age_days: 14          # at or above this age an established-source token skips the new-token cap
+    max_age_days: 1825        # 5 years; older than this is still rejected as TOO_OLD
+    min_liquidity_usd: 50000
+    max_tokens_per_run: 2     # kept separate from runtime.max_tokens_per_run so new tokens keep their slots
+
+sources:
+  dexscreener:
+    enabled: true
+    base_url: https://api.dexscreener.com
+    timeout_s: 8
+    retries: 2
+    min_interval_s: 1.1
+  geckoterminal:
+    enabled: true
+    base_url: https://api.geckoterminal.com
+    timeout_s: 8
+    retries: 2
+    min_interval_s: 6.5          # public API is about 10 calls per minute
+  coingecko:
+    enabled: true             # keyless /simple/price for the BTC regime reference
+    base_url: https://api.coingecko.com/api/v3
+    timeout_s: 8
+    retries: 2
+    min_interval_s: 6.5
+  goplus:
+    enabled: true
+    base_url: https://api.gopluslabs.io
+    timeout_s: 8
+    retries: 2
+    min_interval_s: 1.1
+  birdeye:
+    enabled: false            # optional key unlocks extra history
+    base_url: https://public-api.birdeye.so
+    api_key_env: BIRDEYE_API_KEY
+    timeout_s: 10
+    retries: 1
+  proxy:
+    http_env: HTTP_PROXY
+    https_env: HTTPS_PROXY
+  fallback_order: [dexscreener, geckoterminal, geckoterminal_trending, goplus, birdeye]
+  geckoterminal_trending:
+    enabled: true             # Phase 6: established-token universe; 1 call per chain
+  ohlcv_timeframe: minute       # GeckoTerminal OHLCV timeframe used by Technical
+  ohlcv_aggregate: 15           # 15-minute candles
+  trades_limit: 300             # free GeckoTerminal trades endpoint cap
+
+agents:
+  enabled:
+    collector: true
+    security: true
+    onchain: true             # Phase 2
+    market: true              # Phase 2
+    technical: true           # Phase 2
+    narrative: true           # Phase 2
+    social: true              # Phase 2
+    fundamental: true         # Phase 6: presence, tokenomics, GitHub; never a veto
+    market_regime: true       # Phase 7: macro risk/liquidity snapshot; not in score weights
+    llm_analyst: true         # Phase 6: text-only notes; does nothing until llm.enabled is true
+    pattern_miner: false      # Phase 3
+    backtest: false           # Phase 3
+    reporter: true            # Phase 5: reports from run files only
+    strategy: true            # Phase 5: one hash-bound strategy card per run
+    exit_strategist: true     # Phase 4: plans only, never an order
+    capital_manager: true     # Phase 4: ledger and plans only, never a wallet
+  weights:
+    security: 1.5
+    onchain: 1.0
+    market: 1.2
+    technical: 1.0
+    narrative: 0.6
+    social: 0.7
+    fundamental: 0.8
+  verdict_value: {pass: 1, watch: 0, fail: -1, unknown: 0}
+  veto_on_fail: [security, onchain, market, technical]   # a fail here blocks the signal
+  thresholds:
+    min_score_to_signal: 50
+    max_risk_flags: 2
+  security:
+    max_top10_pct: 60            # GoPlus percent, 0-100
+    max_deployer_pct: 10
+    max_buy_tax_pct: 10
+    max_sell_tax_pct: 10
+    min_lp_lock_days: 7
+  onchain:
+    sniper_window_min: 15       # buys this soon after pool creation count as sniper
+    sniper_share_max_pct: 35    # share of buy volume from snipers above this = fail
+    deployer_sell_max_pct: 25   # share of sell volume from the deployer above this = fail
+    smart_money_labels_file: /data/state/smart_money_labels.json   # operator-curated, never inferred
+  market:
+    wash_volume_max_pct: 30
+    wash_round_step_usd: 100    # round-number volumes are a wash heuristic, not proof
+    min_unique_trader_ratio: 0.35
+    max_exit_slippage_pct: 3.0
+    volume_spike_min: 2.0
+    slippage_size_usd: 250      # size used for the modelled exit slippage
+  technical:
+    breakout_lookback: 24       # candles checked for the prior high
+    rsi_period: 4             # 4 x 15-minute candles = a 1-hour RSI
+    vwap_lookback: 24
+    late_pump_after_min: 120    # an uptrend older than this is a late entry
+    btc_risk_on_pct: 1.0
+    btc_risk_off_pct: -1.0
+  narrative:
+    min_score: 20
+    themes:
+      ai: [ai, gpt, llm, agent, neural, bot]
+      gaming: [game, gaming, play, metaverse, p2e]
+      memecoin: [doge, pepe, shib, frog, cat, meme]
+      defi: [defi, swap, dex, yield, liquidity, staking]
+    catalyst_dir: /data/state/catalysts
+  social:
+    sample_dir: /data/state/social_samples
+    min_authors: 5
+    max_bot_score: 60
+    positive_words: [moon, bullish, gem, buy, love, great, win]
+    negative_words: [rug, scam, dump, sell, hate, bad, fake]
+  fundamental:
+    pass_score: 60              # weighted presence/tokenomics score for verdict pass
+    watch_score: 30             # kept for readability; below pass_score is watch, never fail
+# LLM layer (Phase 6). Text and hypotheses only: never changes a score, veto,
+# rule or the strategy hash. Local Ollama is the default; any OpenAI-compatible
+# free endpoint can be used instead. Secrets are read from environment variables.
+llm:
+  enabled: true             # Phase 6: local Ollama is installed; notes are text-only
+  provider: ollama          # ollama | openai_compatible | none
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5:7b-instruct  # already pulled locally (no download needed)
+  temperature: 0
+  timeout_s: 120
+  num_predict: 700
+  cache_dir: state/llm_cache
+  top_n: 2                  # only the top N signals by deterministic score get a note
+  openai_compatible:
+    base_url: https://api.groq.com/openai/v1
+    model: llama-3.3-70b-versatile
+    api_key_env: LLM_API_KEY
+
+# Phase 7: macro risk regime (one snapshot per run). Free keyless sources only.
+regime:
+  enabled: true
+  # Heuristic thresholds for the experimental risk_on / neutral / risk_off tag.
+  risk_off_btc_24h_pct: -3.0
+  risk_off_fng: 20
+  risk_on_btc_24h_pct: 2.0
+  risk_on_fng: 55
+
+# Phase 7: growth-and-timing forecast from completed historical reference cases.
+# Output is a probability and a median time, never a promise; always experimental
+# until calibrated on enough completed cases. Nothing here changes token scores.
+forecast:
+  enabled: true
+  reference_universe: watched   # watched = every token in the price history; signals = only past signals
+  peak_window: 7d               # window whose highest price defines peak return and time to peak
+  lookback_days: 45             # ignore reference cases older than this
+  min_cases: 10                 # fewer completed matched cases than this -> status insufficient_history
+  calibration_min_cases: 30     # below this the confidence label stays "low" (raw base rate, not calibrated)
+  target_return_pcts: [20, 50, 100]   # targets labelled on every historical snapshot
+  targets:                      # probability + time-to-hit questions answered for each new signal
+    - {pct: 20, window: 72h}
+    - {pct: 50, window: 7d}
+    - {pct: 100, window: 7d}
+
+state:
+  smart_money_labels: /data/state/smart_money_labels.json
+  catalyst_dir: /data/state/catalysts
+  social_sample_dir: /data/state/social_samples
+
+miner:
+  winner_return_pct: 50
+  windows: [24h, 72h, 7d]
+  control_ratio: 3            # three matched controls per winner
+  match_on: [chain, age_bucket, liquidity_bucket, hour]
+  feature_lags: [1h, 6h, 24h] # strictly before the outcome window
+  alpha: 0.05
+  multiple_testing: benjamini_hochberg
+  rule_types: [threshold_tree]
+  new_rule_status: experimental
+  threshold_count: 4          # observed cut points per feature and direction
+  min_support: 8              # cases satisfying a rule before it is kept
+  min_exposed_winners: 3      # at least this many winners must satisfy it
+  max_rules: 20
+  completion_tolerance_h: 6   # a window is labelled only if a price is this close to its end
+  recent_days: 3              # decay check window
+  features:
+    - score
+    - liquidity_usd
+    - volume_24h_usd
+    - age_min
+    - top10_holder_pct
+    - deployer_holder_pct
+    - sniper_share_pct
+    - deployer_sells_pct
+    - wash_volume_pct
+    - unique_trader_ratio
+    - spread_pct
+    - volume_spike_ratio
+    - exit_slippage_sell_pct
+    - breakout_detected
+    - pump_duration_min
+    - late_pump_flag
+    - price_vs_vwap
+    - rsi_1h
+    - btc_24h_change_pct
+    - narrative_score
+    - bot_score
+    - sentiment_score
+    - mom_1h_at_t_minus_1h
+    - mom_6h_at_t_minus_6h
+    - mom_24h_at_t_minus_24h
+
+backtest:
+  split: {train: 0.6, validation: 0.2, test: 0.2}
+  cost_assumptions: {slippage_pct: 0.8, fee_pct: 0.25}
+  min_trades: 30
+  min_validation_trades: 3
+  min_net_return_after_costs_pct: 0
+  expire_after_days: 14
+  decay_min_net_return_pct: 0
+  rule_score_bonus: 5            # ranking nudge only when a validated rule fires
+
+risk:
+  max_position_usd: 500
+  max_liquidity_pct: 2.0
+  daily_loss_budget_usd: 300
+  stop:
+    never_lower: true
+    initial_stop_pct: 12
+    trailing_trigger_pct: 18
+    trailing_stop_pct: 9
+  tp_ladder:
+    - {fraction: 0.33, target_pct: 30}
+    - {fraction: 0.33, target_pct: 60}
+    - {fraction: 0.34, target_pct: 100}
+  emergency_flags: [honeypot, mint_active, lp_unlocked, deployer_dump]
+  exit_actions: [HOLD, PARTIAL, FULL_SELL, EMERGENCY_EXIT]
+  # Relative paths (no leading /) sit under storage.root; / paths sit under the project root.
+  buy_requests_file: state/buy_requests.jsonl   # operator intent rows, never an order
+  post_entry_dir: state/post_entry              # optional post-entry security snapshots
+  min_signal_score: 50                          # no plan for a weak signal
+  partial_fraction: 0.33                        # share sold on a PARTIAL action
+  drawdown_exit_pct: 20                         # drop from peak that adds sell pressure
+  stale_hold_hours: 24                          # hold this long without a winner -> pressure
+  exit_thresholds: {partial: 45, full: 75, emergency: 90}
+  exit_weights:
+    fail_verdict: 20
+    watch_verdict: 5
+    late_pump: 15
+    btc_risk_off: 15
+    drawdown: 20
+    winner_reached: 25
+    stale_hold: 10
+
+strategy:
+  approval_file: state/strategy_approval.json   # relative to storage.root; written only by /approve_strategy
+  card_file: state/strategy_card.json           # relative to storage.root/strategy; informational
+
+telegram:
+  mode: RESEARCH              # RESEARCH < PAPER < LIVE
+  allowed_chat_ids: []        # empty means the bot answers nobody
+  bot_token_env: TELEGRAM_BOT_TOKEN
+  language_default: fa
+  report_languages: [fa, en]
+  alerts: [signals, exits, sl_tp, failures]
+  commands:
+    - /status
+    - /report
+    - /files
+    - /strategy
+    - /approve_strategy
+    - /pause
+    - /signals
+    - /buy
+    - /positions
+    - /sold
+    - /pnl
+    - /why
+    - /risk
+  live_gates:
+    require_backtest_pass: true
+    min_paper_days: 14
+    require_approved_strategy_hash: true
+    kill_switch_file: /data/state/kill_switch.json
+
+storage:
+  root: /data
+  keep_dead_tokens: true
+  archive_days: 30
+
+logging:
+  level: INFO
+  audit_jsonl: /data/state/audit.jsonl

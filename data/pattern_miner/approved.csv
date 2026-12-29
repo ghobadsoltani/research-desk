@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,rule_id,feature,operator,threshold,window,support,winner_rate,control_rate,lift,p_value,p_adjusted,rule_status,reasons

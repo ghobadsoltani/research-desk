@@ -1,0 +1,15 @@
+services:
+  research-desk:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: research-desk
+    restart: unless-stopped
+    environment:
+      RUN_INTERVAL_S: "900"
+      TZ: "Asia/Tehran"
+      # Optional: point to an Ollama on the same host/network to re-enable notes.
+      # LLM_ENABLED: "true"
+      # OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+    volumes:
+      - ../data:/app/data

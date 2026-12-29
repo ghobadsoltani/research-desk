@@ -1,0 +1,20 @@
+# local/tooling folders that are not part of the project
+.agents/
+.claude/
+AGENTS.md
+
+# python caches and virtual environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# secrets and logs never belong in git
+.env
+.env.*
+!.env.example
+*.log
+
+# data/ IS tracked on purpose: the GitHub Actions workflow commits new
+# research data back to this repository so history survives between runs.

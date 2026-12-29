@@ -1,0 +1,162 @@
+{
+  "approval": {
+    "approved": false,
+    "approved_by_chat": null,
+    "approved_hash": null,
+    "approved_ts": null,
+    "reason": "no_approval"
+  },
+  "composed_ts": "2026-12-29T05:52:06Z",
+  "disclaimer": "not financial advice",
+  "entry": {
+    "active_rules": [],
+    "experimental_notes": [
+      "No rule passed the time-split backtest, so entry weights stay experimental."
+    ],
+    "max_risk_flags": 2.0,
+    "min_score_to_signal": 50.0,
+    "validated_rule_ids": [],
+    "verdict_value": {
+      "fail": -1.0,
+      "pass": 1.0,
+      "unknown": 0.0,
+      "watch": 0.0
+    },
+    "veto_on_fail": [
+      "market",
+      "onchain",
+      "security",
+      "technical"
+    ],
+    "weights": {
+      "fundamental": 0.8,
+      "market": 1.2,
+      "narrative": 0.6,
+      "onchain": 1.0,
+      "security": 1.5,
+      "social": 0.7,
+      "technical": 1.0
+    }
+  },
+  "exit": {
+    "drawdown_exit_pct": 20.0,
+    "emergency_flags": [
+      "deployer_dump",
+      "honeypot",
+      "lp_unlocked",
+      "mint_active"
+    ],
+    "exit_actions": [
+      "HOLD",
+      "PARTIAL",
+      "FULL_SELL",
+      "EMERGENCY_EXIT"
+    ],
+    "exit_thresholds": {
+      "emergency": 90.0,
+      "full": 75.0,
+      "partial": 45.0
+    },
+    "initial_stop_pct": 12.0,
+    "never_lower_stop": true,
+    "tp_ladder": [
+      {
+        "fraction": 0.33,
+        "target_pct": 30.0
+      },
+      {
+        "fraction": 0.33,
+        "target_pct": 60.0
+      },
+      {
+        "fraction": 0.34,
+        "target_pct": 100.0
+      }
+    ],
+    "trailing_stop_pct": 9.0,
+    "trailing_trigger_pct": 18.0
+  },
+  "forecast": {
+    "calibration_min_cases": 30.0,
+    "enabled": true,
+    "exit_deadline_percentile": 0.75,
+    "experimental": true,
+    "lookback_days": 45.0,
+    "method": "empirical_reference_cases_v1",
+    "min_cases": 10.0,
+    "peak_window": "7d",
+    "reference_universe": "watched",
+    "targets": [
+      {
+        "pct": 20.0,
+        "window": "72h"
+      },
+      {
+        "pct": 50.0,
+        "window": "7d"
+      },
+      {
+        "pct": 100.0,
+        "window": "7d"
+      }
+    ]
+  },
+  "guards": {
+    "btc_risk_off_pct": -1.0,
+    "kill_switch": false
+  },
+  "mode": "RESEARCH",
+  "provenance": {
+    "as_of_ts": "2026-12-29T05:52:06Z",
+    "registry_generated_ts": "2026-12-28T19:03:09Z",
+    "registry_run_id": "20261228T190309Z",
+    "source": "state/rule_registry.json and config.yaml"
+  },
+  "rule_status": "experimental",
+  "size": {
+    "daily_loss_budget_usd": 300.0,
+    "max_liquidity_pct": 2.0,
+    "max_position_usd": 500.0,
+    "min_signal_score": 50.0
+  },
+  "stats": {
+    "net_return_pct": null,
+    "reason": "no_validated_rules",
+    "rules": [],
+    "source": "state/rule_registry.json",
+    "split": "test",
+    "trades": null,
+    "win_rate_pct": null
+  },
+  "status": "experimental",
+  "strategy_hash": "sha256:96b1bc1c931c32c86eca4d9bcb0504ce18d8df30f550e40fd8c59b008401c35e",
+  "strategy_id": "strat-v4-96b1bc1c931c",
+  "summary": [
+    "Universe: base, bsc, solana; new-token age 10.0 to 20160.0 minutes; established coins 14.0 to 1825.0 days from trending pools with at least 50000.0 USD liquidity.",
+    "Entry: score at least 50.0; a fail from market, onchain, security, technical blocks it.",
+    "Size: at most 500.0 USD and 2.0% of liquidity; daily loss budget 300.0 USD.",
+    "Exit: stop 12.0% that only rises, TP ladder [30.0, 60.0, 100.0]%, trailing 18.0/9.0%.",
+    "Forecast (experimental base rates, not a promise): probability and median time to reach +20.0% in 72h, +50.0% in 7d, +100.0% in 7d; time-to-peak measured inside the 7d window; needs at least 10.0 completed reference cases.",
+    "Rule status: experimental. No validated rule is active yet, so this is a research draft."
+  ],
+  "universe": {
+    "age_min_range": [
+      10.0,
+      20160.0
+    ],
+    "chains": [
+      "base",
+      "bsc",
+      "solana"
+    ],
+    "established": {
+      "age_days_range": [
+        14.0,
+        1825.0
+      ],
+      "enabled": true,
+      "min_liquidity_usd": 50000.0
+    }
+  },
+  "version": 4
+}

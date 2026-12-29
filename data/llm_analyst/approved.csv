@@ -1,0 +1,1 @@
+run_id,token_id,chain,address,symbol,name,pair_address,as_of_ts,observed_ts,source,source_url,llm_provider,llm_model,llm_status,thesis,confidence_0_100,entry_conditions,invalidation_conditions,llm_risks,evidence_refs,llm_verdict,reasons
