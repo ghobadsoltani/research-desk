@@ -1,6 +1,6 @@
-# گزارش تحقیقاتی 20261229T152037Z
+# گزارش تحقیقاتی 20261229T153513Z
 
-- زمان داده: 2026-12-29T15:20:37Z (UTC)
+- زمان داده: 2026-12-29T15:35:13Z (UTC)
 - حالت: RESEARCH
 - وضعیت قواعد: experimental
 
@@ -15,22 +15,22 @@
 - تأیید اپراتور: تأیید نشده (no_approval)
 - اعتبارسنجی: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - چشم‌انداز رشد و زمان (آزمایشی): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- رژیم کلان بازار: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h -0.7% / 7d +7.2%, stablecoin supply 7d +0.3% (2026-12-29T15:20:37Z)
+- رژیم کلان بازار: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h -1.3% / 7d +7.2%, stablecoin supply 7d +0.3% (2026-12-29T15:35:13Z)
 
 ## رصد کیف‌پول‌ها (آزمایشی)
-- کیف‌پول‌های دیده‌شده: 585, در صدر پیگیری: 25 (2026-12-29T15:20:37Z)
+- کیف‌پول‌های دیده‌شده: 850, در صدر پیگیری: 25 (2026-12-29T15:35:13Z)
 | رتبه | کیف‌پول | سود/زیان تخمینی (دلار) | بازده | نرخ برد | معاملات | اطمینان |
 |---|---|---|---|---|---|---|
-| 1 | `GGEZ2x…aDAY` (solana) | 157.57 | +45.4% | null | 24/0 | low |
-| 2 | `7ZyvHR…UVKU` (solana) | 81.87 | +68.6% | null | 1/2 | low |
-| 3 | `Fixukb…bH33` (solana) | 53.41 | +16.9% | null | 2/0 | low |
-| 4 | `FC6QVV…YzVX` (solana) | 40.01 | +17.9% | null | 2/0 | low |
-| 5 | `EZPoBa…pf9K` (solana) | 38.56 | +24.3% | null | 2/0 | low |
-| 6 | `HiMomv…JmjH` (solana) | 33.35 | +19.2% | null | 4/3 | low |
-| 7 | `FdMAnB…FRij` (solana) | 28.91 | +16.2% | 100% | 2/1 | low |
-| 8 | `5NSJuq…Y2yR` (solana) | 28.64 | +23.8% | null | 10/0 | low |
-| 9 | `3vKC1m…D4HW` (solana) | 27.31 | +3.2% | null | 6/1 | low |
-| 10 | `2Enwfa…QaTu` (solana) | 27.30 | +8.5% | null | 2/0 | low |
+| 1 | `GGEZ2x…aDAY` (solana) | 248.39 | +71.6% | null | 24/0 | low |
+| 2 | `0x30e1…458a` (base) | 202.85 | +0.3% | null | 37/26 | low |
+| 3 | `7ZyvHR…UVKU` (solana) | 130.29 | +109.1% | null | 1/2 | low |
+| 4 | `GvRpMR…ZRqX` (solana) | 84.35 | +10.3% | null | 5/0 | low |
+| 5 | `2Enwfa…QaTu` (solana) | 62.78 | +19.6% | null | 2/0 | low |
+| 6 | `Fixukb…bH33` (solana) | 59.84 | +19.0% | null | 2/0 | low |
+| 7 | `5NSJuq…Y2yR` (solana) | 46.20 | +20.9% | null | 16/0 | low |
+| 8 | `0xadce…b829` (base) | 42.53 | +0.5% | null | 2/1 | low |
+| 9 | `984PkG…whVK` (solana) | 38.33 | +25.7% | null | 1/1 | low |
+| 10 | `5eKzuX…NV6m` (solana) | 37.29 | +12.1% | null | 3/0 | low |
 - سود فقط از خرید و فروش‌های قابل‌مشاهده در استخرهای رصدشده تخمین زده می‌شود؛ معاملات قدیمی‌تر ممکن است دیده نشده باشند.
 
 ## سیگنال‌های این اجرا (0)
