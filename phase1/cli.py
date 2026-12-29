@@ -36,6 +36,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub.add_parser("pnl", help="print realized PnL and open exposure")
     sub.add_parser("strategy", help="compose the strategy card, hash and readable strategy document")
     sub.add_parser("report", help="write the latest research report in every configured language")
+    wallets = sub.add_parser("wallets", help="print the experimental profitable-wallet leaderboard")
+    wallets.add_argument("--top", type=int, default=20, help="how many ranked wallets to print")
 
     args = parser.parse_args(argv)
     config = Config.load(args.config)
@@ -71,6 +73,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _phase4_command(config, args)
     if args.command in {"strategy", "report"}:
         return _phase5_command(config, args)
+    if args.command == "wallets":
+        from phase8.wallets import load_leaderboard
+
+        summary = load_leaderboard(config)
+        if not summary:
+            print("No wallet tracking data yet. Run: python -m phase1.cli run-once")
+            return 0
+        top = list(summary.get("top_wallets") or [])[: max(1, int(args.top))]
+        payload = {
+            "as_of_ts": summary.get("as_of_ts"),
+            "method": summary.get("method"),
+            "experimental": True,
+            "note": summary.get("note"),
+            "counts": summary.get("counts") or {},
+            "top_wallets": top,
+            "recent_activity": (summary.get("recent_activity") or [])[:10],
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+        return 0
     if args.command == "telegram-poll":
         bot = TelegramBot(config)
         api = TelegramAPI(config)

@@ -49,9 +49,25 @@ def _signal_item(signal: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def _wallet_block(wallets: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """Wallet leaderboard snapshot from the Phase 8 tracker, or null when absent."""
+    if not isinstance(wallets, Mapping):
+        return None
+    return {
+        "status": wallets.get("status"),
+        "method": wallets.get("method"),
+        "note": wallets.get("note"),
+        "experimental": True,
+        "counts": wallets.get("counts") or {},
+        "top_wallets": list(wallets.get("top_wallets") or []),
+        "recent_activity": list(wallets.get("recent_activity") or []),
+    }
+
+
 def build_robot_payload(
     config: Any, ctx: Any, signals: Sequence[Mapping[str, Any]],
     card: Mapping[str, Any], regime: Mapping[str, Any] | None = None,
+    wallets: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     mode = str(config.get("telegram.mode", "RESEARCH")).upper()
     approval = card.get("approval") or {}
@@ -86,6 +102,7 @@ def build_robot_payload(
         "guards": card.get("guards"),
         "forecast_policy": card.get("forecast"),
         "regime": {key: regime.get(key) for key in regime_keys} if isinstance(regime, Mapping) else None,
+        "wallets": _wallet_block(wallets),
         "signals": [_signal_item(signal) for signal in signals],
         "disclaimer": DISCLAIMER,
     }
@@ -94,12 +111,13 @@ def build_robot_payload(
 def write_robot_payload(
     config: Any, ctx: Any, signals: Sequence[Mapping[str, Any]],
     card: Mapping[str, Any], regime: Mapping[str, Any] | None = None,
+    wallets: Mapping[str, Any] | None = None,
 ) -> Path:
     directory = config.path("storage.root") / "strategy"
     archive = directory / "bot_payloads"
     directory.mkdir(parents=True, exist_ok=True)
     archive.mkdir(parents=True, exist_ok=True)
-    payload = build_robot_payload(config, ctx, signals, card, regime)
+    payload = build_robot_payload(config, ctx, signals, card, regime, wallets)
     text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
     current = directory / "bot_payload.json"
     current.write_text(text, encoding="utf-8")

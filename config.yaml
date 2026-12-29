@@ -75,6 +75,7 @@ agents:
     social: true              # Phase 2
     fundamental: true         # Phase 6: presence, tokenomics, GitHub; never a veto
     market_regime: true       # Phase 7: macro risk/liquidity snapshot; not in score weights
+    wallets: true             # Phase 8: observe wallet buys/sells and rank profitable wallets; not in score weights
     llm_analyst: true         # Phase 6: text-only notes; does nothing until llm.enabled is true
     pattern_miner: false      # Phase 3
     backtest: false           # Phase 3
@@ -179,6 +180,20 @@ forecast:
     - {pct: 20, window: 72h}
     - {pct: 50, window: 7d}
     - {pct: 100, window: 7d}
+
+# Phase 8: wallet tracking from the free GeckoTerminal pool-trades feed.
+# Every observed buy/sell of every wallet on the analysed tokens is appended to
+# data/wallets/wallet_trades.csv; positions and PnL are rebuilt from that ledger
+# each run. A wallet enters the leaderboard only with enough observed evidence.
+wallet_tracking:
+  enabled: true
+  min_trade_usd: 5.0              # ignore dust trades below this size
+  top_n: 25                       # how many profitable wallets are followed closely
+  min_trades_for_ranking: 2       # observed trades needed before a wallet is ranked
+  min_buy_volume_usd: 20.0        # priced buy volume needed before a wallet is ranked
+  activity_limit: 300             # latest trades of top wallets kept in followed_activity.csv
+  confidence_medium_closed: 2     # closed positions for a medium confidence label
+  confidence_high_closed: 5       # closed positions and >=3 tokens for a high label
 
 state:
   smart_money_labels: /data/state/smart_money_labels.json

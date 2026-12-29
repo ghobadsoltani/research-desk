@@ -68,10 +68,26 @@ def _same_address(chain: str, left: Any, right: Any) -> bool:
 
 
 def fetch_trades(ctx: Any, fetcher: Any, candidate: dict[str, Any]) -> tuple[list[dict[str, Any]], FetchResult]:
-    """Return trades with provider timestamps strictly at or before as_of_ts."""
+    """Return trades with provider timestamps strictly at or before as_of_ts.
+
+    The response is cached per run context, fetcher and pool so several agents
+    (On-chain, Wallet tracker) can share one free-tier call. Callers treat the
+    returned rows as read-only.
+    """
     network, pair, problem = _target(ctx, candidate)
     if problem:
         return [], problem
+    cache = getattr(ctx, "_trades_cache", None)
+    if not isinstance(cache, dict):
+        cache = {}
+        try:
+            setattr(ctx, "_trades_cache", cache)
+        except Exception:
+            cache = None
+    key = (id(fetcher), str(candidate.get("token_id") or ""), pair, ctx.as_of_ts)
+    if cache is not None and key in cache:
+        cached_trades, cached_result = cache[key]
+        return list(cached_trades), cached_result
     limit = int(ctx.config.get("sources.trades_limit", 300) or 300)
     url = f"{GT_BASE}/networks/{network}/pools/{pair}/trades"
     result = fetcher.get_json(
@@ -113,6 +129,8 @@ def fetch_trades(ctx: Any, fetcher: Any, candidate: dict[str, Any]) -> tuple[lis
             "tx_hash": attrs.get("tx_hash"),
             "is_anomalous": attrs.get("is_anomalous"),
         })
+    if cache is not None:
+        cache[key] = (trades, result)
     return trades, result
 
 

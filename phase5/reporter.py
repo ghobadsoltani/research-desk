@@ -61,6 +61,19 @@ LABELS: dict[str, dict[str, str]] = {
         "forecast_off": "موتور پیش‌بینی در این اجرا غیرفعال یا در دسترس نبود.",
         "regime": "رژیم کلان بازار",
         "regime_none": "دادهٔ رژیم بازار در این اجرا در دسترس نبود.",
+        "wallets": "رصد کیف‌پول‌ها (آزمایشی)",
+        "wallets_none": "هنوز کیف‌پولی با شواهد کافی برای رتبه‌بندی ثبت نشده است.",
+        "wallets_off": "رصد کیف‌پول‌ها در این اجرا غیرفعال یا در دسترس نبود.",
+        "wallet_col": "کیف‌پول",
+        "rank": "رتبه",
+        "wallet_pnl": "سود/زیان تخمینی (دلار)",
+        "wallet_roi": "بازده",
+        "wallet_win": "نرخ برد",
+        "wallet_trades": "معاملات",
+        "wallet_confidence": "اطمینان",
+        "wallet_counts": "کیف‌پول‌های دیده‌شده",
+        "wallet_tracked": "در صدر پیگیری",
+        "wallet_note": "سود فقط از خرید و فروش‌های قابل‌مشاهده در استخرهای رصدشده تخمین زده می‌شود؛ معاملات قدیمی‌تر ممکن است دیده نشده باشند.",
         "note": "این گزارش فقط تحقیق است و توصیه مالی نیست.",
         "extra": "فایل‌های خام هر عامل در پوشه data موجود است.",
     },
@@ -105,6 +118,19 @@ LABELS: dict[str, dict[str, str]] = {
         "forecast_off": "The forecast engine was disabled or unavailable in this run.",
         "regime": "Macro market regime",
         "regime_none": "No market regime data was available in this run.",
+        "wallets": "Wallet tracking (experimental)",
+        "wallets_none": "No wallet has enough observed evidence to be ranked yet.",
+        "wallets_off": "Wallet tracking was disabled or unavailable in this run.",
+        "wallet_col": "Wallet",
+        "rank": "Rank",
+        "wallet_pnl": "Estimated PnL (USD)",
+        "wallet_roi": "ROI",
+        "wallet_win": "Win rate",
+        "wallet_trades": "Trades",
+        "wallet_confidence": "Confidence",
+        "wallet_counts": "Wallets seen",
+        "wallet_tracked": "Followed top wallets",
+        "wallet_note": "Profit is estimated only from buys and sells visible in observed pools; older trades may be missing.",
         "note": "This report is research only and not financial advice.",
         "extra": "Raw evidence stays in each agent folder under data.",
     },
@@ -201,6 +227,53 @@ class Reporter:
             if isinstance(item, dict) and item.get("status") == "ok":
                 latest = item
         return latest
+
+    def _wallet_summary(self) -> dict[str, Any] | None:
+        path = self.config.path("storage.root") / "wallets" / "summary.json"
+        if not path.is_file():
+            return None
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    @staticmethod
+    def _short_wallet(value: Any) -> str:
+        text = str(value or "")
+        return f"{text[:6]}…{text[-4:]}" if len(text) > 14 else text
+
+    def _wallet_lines(self, labels: Mapping[str, str]) -> list[str]:
+        summary = self._wallet_summary()
+        if not summary:
+            return [f"- {labels['wallets_off']}"]
+        if summary.get("status") == "disabled":
+            return [f"- {labels['wallets_off']}"]
+        counts = summary.get("counts") or {}
+        top = [row for row in (summary.get("top_wallets") or []) if isinstance(row, Mapping)]
+        lines = [
+            f"- {labels['wallet_counts']}: {counts.get('wallets_seen', 0)}, "
+            f"{labels['wallet_tracked']}: {counts.get('top', len(top))} "
+            f"({summary.get('as_of_ts') or 'unknown time'})"
+        ]
+        if not top:
+            lines.append(f"- {labels['wallets_none']}")
+        else:
+            lines.append(
+                f"| {labels['rank']} | {labels['wallet_col']} | {labels['wallet_pnl']} | "
+                f"{labels['wallet_roi']} | {labels['wallet_win']} | {labels['wallet_trades']} | "
+                f"{labels['wallet_confidence']} |"
+            )
+            lines.append("|---|---|---|---|---|---|---|")
+            for row in top[:10]:
+                lines.append(
+                    f"| {row.get('rank')} | `{self._short_wallet(row.get('wallet'))}` ({row.get('chain')}) | "
+                    f"{_money(row.get('total_pnl_usd'))} | {_signed(row.get('roi_pct'))} | "
+                    f"{_pct(row.get('win_rate_pct'))} | {row.get('buys', 0)}/{row.get('sells', 0)} | "
+                    f"{row.get('confidence')} |"
+                )
+        lines.append(f"- {labels['wallet_note']}")
+        return lines
 
     def _regime_lines(self, labels: Mapping[str, str]) -> list[str]:
         regime = self._latest_regime()
@@ -346,6 +419,9 @@ class Reporter:
             )
         lines.extend(self._regime_lines(labels))
         lines.extend([
+            "",
+            f"## {labels['wallets']}",
+            *self._wallet_lines(labels),
             "",
             f"## {labels['signals']} ({len(signals)})",
         ])

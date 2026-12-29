@@ -350,6 +350,20 @@ When there are too few completed cases the same object has `result: "insufficien
 
 One row per run (`token_id: "market"`) in `approved.csv` when at least one source answered, else one row in `rejected.csv` with `reason_code: "NO_REGIME_DATA"`. Columns (`REGIME_COLUMNS`): `fear_greed, fear_greed_class, fear_greed_change_1d, btc_dominance_pct, eth_dominance_pct, total_market_cap_usd, market_cap_change_24h_pct, btc_24h_change_pct, btc_7d_change_pct, eth_24h_change_pct, sol_24h_change_pct, stablecoin_supply_usd, stablecoin_change_1d_pct, stablecoin_change_7d_pct, risk_regime, reasons`. Each field is also a `raw.jsonl` datapoint with its own source (`alternative_me`, `coingecko`, `defillama`, `derived`); missing values are `null` with a reason. The same snapshot is appended to `history/market_context.jsonl` with `run_id`, `as_of_ts`, `observed_ts`, `status`.
 
+## Wallet tracking (`wallets/`, Phase 8, experimental)
+
+`wallet_trades.csv` (`WALLET_TRADE_COLUMNS`) is an append-only, deduplicated ledger of every observed buy/sell on the analysed tokens, one row per wallet-token-side-trade: `trade_id, wallet_id, wallet, chain, token_id, symbol, side, volume_usd, price_usd, token_amount, ts, epoch, tx_hash, pair_address, is_anomalous, source, source_url, run_id, observed_ts`. `wallet_id` is `<chain>:<wallet>`; EVM addresses are lower-cased. Trades newer than `as_of_ts`, zero addresses, `is_anomalous` rows and dust below `wallet_tracking.min_trade_usd` are excluded.
+
+Derived files, rebuilt from the ledger at or before the run snapshot:
+
+- `positions.csv` (`WALLET_POSITION_COLUMNS`): one row per `wallet_id` + `token_id`: `buys, sells, buy_volume_usd, sell_volume_usd, priced_buy_volume_usd, realized_pnl_usd, unrealized_pnl_usd, total_pnl_usd, roi_pct, token_qty_open, cost_basis_open_usd, mark_price_usd, mark_price_source, mark_price_ts, market_value_usd, avg_buy_price_usd, avg_sell_price_usd, unmatched_sell_usd, priced_trades, unpriced_trades, basis, status, first_trade_ts, last_trade_ts`. Average-cost accounting: a sell matches observed open quantity; excess sell volume is `unmatched_sell_usd` and makes `basis: "partial"`. `basis` is `none` when no priced buy exists, `complete` when all cost and marks are known, else `partial`. `status` is `open` (quantity left), `closed` (sold out) or `unknown`.
+- `wallets.csv` (`WALLET_SUMMARY_COLUMNS`): one row per observed wallet, losers and low-evidence wallets included: `trades_observed, buys, sells, tokens_seen, tokens_bought, tokens_sold, buy_volume_usd, sell_volume_usd, net_flow_usd, realized_pnl_usd, unrealized_pnl_usd, total_pnl_usd, roi_pct, closed_positions, winning_positions, win_rate_pct, open_positions, best_token_id, best_token_symbol, best_token_pnl_usd, last_buy_ts, last_buy_symbol, last_sell_ts, last_sell_symbol, first_seen_ts, last_active_ts, pnl_basis, wallet_confidence, wallet_status, profit_rank, reason_code, reason_detail`. `wallet_status` is `profitable` / `losing` / `flat` / `unknown`. `profit_rank` is assigned only to eligible wallets (`trades >= min_trades_for_ranking`, priced buy volume `>= min_buy_volume_usd`, known total PnL), ordered by total PnL then realised PnL then buy volume. `wallet_confidence` is `high` (complete basis, at least `confidence_high_closed` closed positions and 3+ tokens), `medium` (at least `confidence_medium_closed` closed positions and 4+ trades) or `low`.
+- `top_wallets.csv`: the profitable ranked wallets, capped at `wallet_tracking.top_n`, same columns as `wallets.csv`.
+- `followed_activity.csv` (`FOLLOWED_ACTIVITY_COLUMNS`): latest buys/sells of those top wallets: `ts, wallet_id, wallet, chain, tracked_rank, symbol, token_id, side, volume_usd, price_usd, token_amount, tx_hash, source, source_url`.
+- `approved.csv` / `rejected.csv` (`WALLET_COLUMNS` plus common/reason columns): one row per wallet; `approved.csv` holds eligible ranked wallets, `rejected.csv` holds the rest with a reason (`INSUFFICIENT_TRADES`, `NO_PRICED_BUYS`, `PNL_UNKNOWN`, `BELOW_MIN_VOLUME`). `wallet_verdict` is `eligible` or `insufficient_evidence`; `experimental` is always `true`.
+- `raw.jsonl`: standard envelope, one datapoint per wallet (`total_pnl_usd`, source `derived`, observed at `as_of_ts`; null with the reject reason when unknown).
+- `summary.json`: counts (`wallets_seen, eligible, top, trades_total, trades_previous, trades_new, tokens_tracked, tokens_failed, skipped_trades`), `top_wallets` and `recent_activity` for the reports and bot payload.
+
 ## Bot strategy package (`strategy/bot_payload.json`)
 
 Versioned JSON for a future execution bot (`schema: "research-desk-bot-strategy/v1"`), mirrored per run under `strategy/bot_payloads/bot_payload-<run_id>.json`:
@@ -358,6 +372,7 @@ Versioned JSON for a future execution bot (`schema: "research-desk-bot-strategy/
 - `execution`: `research_only: true`, `paper_ready` (mode PAPER/LIVE and validated rules), `live_ready` (mode LIVE, validated rules and approved hash), `note`.
 - `entry`, `size`, `exit`, `guards` copied from the strategy card; `forecast_policy` copied from the card's `forecast` block.
 - `regime`: the latest macro snapshot fields, or `null`.
+- `wallets`: Phase 8 snapshot (`status, method, note, experimental: true, counts, top_wallets, recent_activity`), or `null` when wallet tracking is off or unavailable.
 - `signals[]`: `signal_id, token_id, chain, symbol, observed_ts, score, rule_status, price_usd, liquidity_usd, volume_24h_usd, max_size_usd, risk_flags, forecast`.
 - `disclaimer: "not financial advice"`.
 

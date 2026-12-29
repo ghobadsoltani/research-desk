@@ -306,6 +306,17 @@ def run_once(config: Any, now: datetime | None = None, fetcher: Any | None = Non
     }
     results.update(run_phase2(ctx, active, universe))
 
+    # Phase 8 wallet tracking: observe wallet buys/sells on the analysed tokens and
+    # rank profitable wallets. Reuses the cached trades, never affects scores.
+    wallet_result: dict[str, Any] | None = None
+    if config.get("agents.enabled.wallets", False) and config.get("wallet_tracking.enabled", True):
+        from phase8.wallets import WalletTracker
+
+        try:
+            wallet_result = WalletTracker(config).run(ctx, active, universe)
+        except Exception as exc:  # wallet research must never lose the run
+            wallet_result = {"status": "unavailable", "error": str(exc)[:200], "counts": {}}
+
     signals = build_signals(ctx, results)
     # Phase 7 growth-and-timing outlook: attached as an extra field, never scored.
     from phase7.forecast import ForecastEngine
@@ -319,7 +330,7 @@ def run_once(config: Any, now: datetime | None = None, fetcher: Any | None = Non
     if card is not None:
         from phase7.robot import write_robot_payload
 
-        payload = write_robot_payload(config, ctx, signals, card, regime_context)
+        payload = write_robot_payload(config, ctx, signals, card, regime_context, wallet_result)
         robot_payload_path = str(payload)
     rule_validated, rule_ids, _ = validation_state(config)
     summary: dict[str, Any] = {
@@ -351,6 +362,16 @@ def run_once(config: Any, now: datetime | None = None, fetcher: Any | None = Non
             "fear_greed": regime_context.get("fear_greed"),
             "btc_24h_change_pct": regime_context.get("btc_24h_change_pct"),
             "stablecoin_change_7d_pct": regime_context.get("stablecoin_change_7d_pct"),
+        }
+    if wallet_result is not None:
+        counts = wallet_result.get("counts") or {}
+        summary["wallets"] = {
+            "status": wallet_result.get("status"),
+            "wallets_seen": counts.get("wallets_seen"),
+            "eligible": counts.get("eligible"),
+            "top": counts.get("top"),
+            "trades_new": counts.get("trades_new"),
+            "trades_total": counts.get("trades_total"),
         }
     if robot_payload_path:
         summary["bot_payload"] = robot_payload_path

@@ -67,6 +67,46 @@ REGIME_COLUMNS = [
     "eth_24h_change_pct", "sol_24h_change_pct", "stablecoin_supply_usd",
     "stablecoin_change_1d_pct", "stablecoin_change_7d_pct", "risk_regime", "reasons",
 ]
+# Phase 8: wallet tracking. One row per wallet in the approved/rejected files;
+# the summary and ledger files under data/wallets/ use the extra column lists below.
+WALLET_COLUMNS = [
+    "wallet_id", "trades_observed", "buys", "sells", "tokens_seen", "tokens_bought",
+    "tokens_sold", "buy_volume_usd", "sell_volume_usd", "net_flow_usd",
+    "realized_pnl_usd", "unrealized_pnl_usd", "total_pnl_usd", "roi_pct",
+    "closed_positions", "winning_positions", "win_rate_pct", "open_positions",
+    "best_token_id", "best_token_symbol", "best_token_pnl_usd",
+    "last_buy_ts", "last_buy_symbol", "last_sell_ts", "last_sell_symbol",
+    "first_seen_ts", "last_active_ts", "pnl_basis", "wallet_confidence",
+    "wallet_status", "profit_rank", "wallet_verdict", "experimental", "reasons",
+]
+WALLET_SUMMARY_COLUMNS = [
+    "wallet_id", "wallet", "chain", "trades_observed", "buys", "sells", "tokens_seen",
+    "tokens_bought", "tokens_sold", "buy_volume_usd", "sell_volume_usd", "net_flow_usd",
+    "realized_pnl_usd", "unrealized_pnl_usd", "total_pnl_usd", "roi_pct",
+    "closed_positions", "winning_positions", "win_rate_pct", "open_positions",
+    "best_token_id", "best_token_symbol", "best_token_pnl_usd",
+    "last_buy_ts", "last_buy_symbol", "last_sell_ts", "last_sell_symbol",
+    "first_seen_ts", "last_active_ts", "pnl_basis", "wallet_confidence",
+    "wallet_status", "profit_rank", "reason_code", "reason_detail",
+]
+WALLET_TRADE_COLUMNS = [
+    "trade_id", "wallet_id", "wallet", "chain", "token_id", "symbol", "side",
+    "volume_usd", "price_usd", "token_amount", "ts", "epoch", "tx_hash",
+    "pair_address", "is_anomalous", "source", "source_url", "run_id", "observed_ts",
+]
+WALLET_POSITION_COLUMNS = [
+    "wallet_id", "wallet", "chain", "token_id", "symbol", "buys", "sells",
+    "buy_volume_usd", "sell_volume_usd", "priced_buy_volume_usd",
+    "realized_pnl_usd", "unrealized_pnl_usd", "total_pnl_usd", "roi_pct",
+    "token_qty_open", "cost_basis_open_usd", "mark_price_usd", "mark_price_source", "mark_price_ts",
+    "market_value_usd", "avg_buy_price_usd", "avg_sell_price_usd",
+    "unmatched_sell_usd", "priced_trades", "unpriced_trades", "basis", "status",
+    "first_trade_ts", "last_trade_ts",
+]
+FOLLOWED_ACTIVITY_COLUMNS = [
+    "ts", "wallet_id", "wallet", "chain", "tracked_rank", "symbol", "token_id",
+    "side", "volume_usd", "price_usd", "token_amount", "tx_hash", "source", "source_url",
+]
 MINER_COLUMNS = [
     "rule_id", "feature", "operator", "threshold", "window", "support",
     "winner_rate", "control_rate", "lift", "p_value", "p_adjusted",
@@ -115,6 +155,7 @@ AGENT_COLUMNS: dict[str, list[str]] = {
     "llm_analyst": LLM_COLUMNS,
     "forecast": FORECAST_COLUMNS,
     "market_regime": REGIME_COLUMNS,
+    "wallets": WALLET_COLUMNS,
     "pattern_miner": MINER_COLUMNS,
     "backtest": BACKTEST_COLUMNS,
     "exit_strategist": EXIT_COLUMNS,
