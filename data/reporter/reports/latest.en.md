@@ -1,6 +1,6 @@
-# Research report 20261229T064537Z
+# Research report 20261229T152037Z
 
-- Data time: 2026-12-29T06:45:37Z (UTC)
+- Data time: 2026-12-29T15:20:37Z (UTC)
 - Mode: RESEARCH
 - Rule status: experimental
 
@@ -15,34 +15,32 @@
 - Operator approval: not approved (no_approval)
 - Validation: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - Growth and timing outlook (experimental): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- Macro market regime: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h +1.4% / 7d +7.5%, stablecoin supply 7d +0.2% (2026-12-29T06:45:37Z)
+- Macro market regime: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h -0.7% / 7d +7.2%, stablecoin supply 7d +0.3% (2026-12-29T15:20:37Z)
 
 ## Wallet tracking (experimental)
-- Wallets seen: 370, Followed top wallets: 20 (2026-12-29T06:45:37Z)
+- Wallets seen: 585, Followed top wallets: 25 (2026-12-29T15:20:37Z)
 | Rank | Wallet | Estimated PnL (USD) | ROI | Win rate | Trades | Confidence |
 |---|---|---|---|---|---|---|
-| 1 | `2Enwfa…QaTu` (solana) | 5.97 | +1.9% | null | 2/0 | low |
-| 2 | `4EEERb…9MST` (solana) | 5.19 | +4.4% | null | 2/0 | low |
-| 3 | `0xe315…82e7` (base) | 5.18 | +0.7% | null | 154/0 | low |
-| 4 | `4CPi7p…oDNP` (solana) | 4.61 | +3.1% | null | 2/1 | low |
-| 5 | `H1JsVN…Mhr1` (solana) | 4.22 | +1.0% | null | 4/4 | low |
-| 6 | `7vn2qE…QoAS` (solana) | 2.48 | +4.2% | null | 1/1 | low |
-| 7 | `HdfP3w…f5c1` (solana) | 2.37 | +0.1% | null | 111/47 | low |
-| 8 | `HoL2fL…jE24` (solana) | 0.85 | +2.8% | null | 3/0 | low |
-| 9 | `ARPwvJ…zVzG` (solana) | 0.83 | +1.9% | 100% | 1/1 | low |
-| 10 | `3HPk8b…bP42` (solana) | 0.67 | +0.8% | null | 2/1 | low |
+| 1 | `GGEZ2x…aDAY` (solana) | 157.57 | +45.4% | null | 24/0 | low |
+| 2 | `7ZyvHR…UVKU` (solana) | 81.87 | +68.6% | null | 1/2 | low |
+| 3 | `Fixukb…bH33` (solana) | 53.41 | +16.9% | null | 2/0 | low |
+| 4 | `FC6QVV…YzVX` (solana) | 40.01 | +17.9% | null | 2/0 | low |
+| 5 | `EZPoBa…pf9K` (solana) | 38.56 | +24.3% | null | 2/0 | low |
+| 6 | `HiMomv…JmjH` (solana) | 33.35 | +19.2% | null | 4/3 | low |
+| 7 | `FdMAnB…FRij` (solana) | 28.91 | +16.2% | 100% | 2/1 | low |
+| 8 | `5NSJuq…Y2yR` (solana) | 28.64 | +23.8% | null | 10/0 | low |
+| 9 | `3vKC1m…D4HW` (solana) | 27.31 | +3.2% | null | 6/1 | low |
+| 10 | `2Enwfa…QaTu` (solana) | 27.30 | +8.5% | null | 2/0 | low |
 - Profit is estimated only from buys and sells visible in observed pools; older trades may be missing.
 
-## Signals in this run (1)
-| Token | Score | Rules | Max size (USD) |
-|---|---|---|---|
-| 2027 | 59 | experimental | 500.00 |
+## Signals in this run (0)
+- none
 
 ## Top risks
 - none
 
 ## Growth and timing outlook for this run's signals
-- 2027: Not enough completed historical cases yet; no forecast is shown for this signal. (no completed reference cases yet)
+- none
 
 ## LLM view (research text only, not used in scoring)
 - No language-model note recorded for this run.
