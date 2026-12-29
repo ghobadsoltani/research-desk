@@ -1,6 +1,6 @@
-# گزارش تحقیقاتی 20261229T055206Z
+# گزارش تحقیقاتی 20261229T060337Z
 
-- زمان داده: 2026-12-29T05:52:06Z (UTC)
+- زمان داده: 2026-12-29T06:03:37Z (UTC)
 - حالت: RESEARCH
 - وضعیت قواعد: experimental
 
@@ -15,7 +15,7 @@
 - تأیید اپراتور: تأیید نشده (no_approval)
 - اعتبارسنجی: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - چشم‌انداز رشد و زمان (آزمایشی): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- رژیم کلان بازار: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h +1.5% / 7d +7.4%, stablecoin supply 7d +0.2% (2026-12-29T05:52:06Z)
+- رژیم کلان بازار: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h +1.3% / 7d +7.5%, stablecoin supply 7d +0.2% (2026-12-29T06:03:37Z)
 
 ## سیگنال‌های این اجرا (0)
 - هیچ

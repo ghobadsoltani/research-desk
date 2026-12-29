@@ -103,33 +103,33 @@
       }
     ]
   },
-  "generated_ts": "2026-12-29T05:52:06Z",
+  "generated_ts": "2026-12-29T06:03:37Z",
   "guards": {
     "btc_risk_off_pct": -1.0,
     "kill_switch": false
   },
   "mode": "RESEARCH",
   "regime": {
-    "as_of_ts": "2026-12-29T05:52:06Z",
-    "btc_24h_change_pct": 1.5267,
-    "btc_7d_change_pct": 7.4337,
-    "btc_dominance_pct": 54.462,
-    "eth_24h_change_pct": 1.6284,
+    "as_of_ts": "2026-12-29T06:03:37Z",
+    "btc_24h_change_pct": 1.2813,
+    "btc_7d_change_pct": 7.4666,
+    "btc_dominance_pct": 54.4309,
+    "eth_24h_change_pct": 1.2555,
     "fear_greed": 12.0,
     "fear_greed_change_1d": -1.0,
     "fear_greed_class": "Extreme Fear",
-    "market_cap_change_24h_pct": -0.0389,
-    "observed_ts": "2026-12-29T05:53:58Z",
+    "market_cap_change_24h_pct": -0.3106,
+    "observed_ts": "2026-12-29T06:05:18Z",
     "reasons": [
       "Fear & Greed 12.0 is at or below 20.0"
     ],
     "risk_regime": "risk_off",
-    "sol_24h_change_pct": 1.9552,
-    "stablecoin_change_1d_pct": 0.1384,
-    "stablecoin_change_7d_pct": 0.2269,
+    "sol_24h_change_pct": 1.6814,
+    "stablecoin_change_1d_pct": 0.1497,
+    "stablecoin_change_7d_pct": 0.2382,
     "status": "ok"
   },
-  "run_id": "20261229T055206Z",
+  "run_id": "20261229T060337Z",
   "schema": "research-desk-bot-strategy/v1",
   "signals": [],
   "size": {

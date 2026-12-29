@@ -1,6 +1,6 @@
-# Research report 20261229T055206Z
+# Research report 20261229T060337Z
 
-- Data time: 2026-12-29T05:52:06Z (UTC)
+- Data time: 2026-12-29T06:03:37Z (UTC)
 - Mode: RESEARCH
 - Rule status: experimental
 
@@ -15,7 +15,7 @@
 - Operator approval: not approved (no_approval)
 - Validation: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - Growth and timing outlook (experimental): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- Macro market regime: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h +1.5% / 7d +7.4%, stablecoin supply 7d +0.2% (2026-12-29T05:52:06Z)
+- Macro market regime: risk_off, Fear & Greed 12.0 (Extreme Fear), BTC 24h +1.3% / 7d +7.5%, stablecoin supply 7d +0.2% (2026-12-29T06:03:37Z)
 
 ## Signals in this run (0)
 - none
