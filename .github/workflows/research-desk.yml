@@ -6,14 +6,28 @@
 # Read and write permissions). The local Ollama model is not reachable from
 # GitHub, so LLM notes are disabled here unless you add a hosted endpoint.
 # This repository is PUBLIC, so GitHub Actions minutes are free and unlimited.
-# The schedule runs every 30 minutes. If you ever make the repository PRIVATE,
-# change the cron to "0 * * * *" (hourly) to stay inside the free 2,000 min/month.
+# Reliability: GitHub cron triggers can be delayed or skipped. Therefore one
+# job loops through several cycles (default 10 cycles, every 30 minutes =
+# about 4.5 hours of coverage). The cron still fires every 30 minutes; newer
+# triggers wait in the concurrency queue and one of them starts the next
+# long-running job, so a delayed or missed trigger does not leave a gap.
+# If you ever make the repository PRIVATE, set cycles to 1 and cron to
+# "0 * * * *" (hourly) to stay inside the free 2,000 min/month.
 name: Research Desk run-once
 
 on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      cycles:
+        description: "How many cycles this job runs (default 10)"
+        required: false
+        default: "10"
+      interval_seconds:
+        description: "Seconds between cycle starts (default 1800)"
+        required: false
+        default: "1800"
 
 permissions:
   contents: write
@@ -25,7 +39,7 @@ concurrency:
 jobs:
   run-once:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,20 +61,10 @@ jobs:
           yaml.safe_dump(cfg, open("/tmp/research-desk-config.yaml", "w", encoding="utf-8"), allow_unicode=True, sort_keys=False)
           PY
 
-      - name: Run one research cycle
+      - name: Run scheduled research cycles
         env:
           RESEARCH_DESK_CONFIG: /tmp/research-desk-config.yaml
           PYTHONIOENCODING: utf-8
-        run: python -m phase1.cli run-once
-
-      - name: Commit new data
-        run: |
-          git config user.name "research-desk-bot"
-          git config user.email "research-desk-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "no data changes this run"
-          else
-            git commit -m "data: research run $(date -u +%Y%m%dT%H%M%SZ)"
-            git push
-          fi
+          CYCLES: ${{ github.event.inputs.cycles || '10' }}
+          INTERVAL_SECONDS: ${{ github.event.inputs.interval_seconds || '1800' }}
+        run: bash scripts/cloud_loop.sh
