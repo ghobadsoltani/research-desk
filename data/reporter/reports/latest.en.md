@@ -1,6 +1,6 @@
-# Research report 20261230T022307Z
+# Research report 20261230T023152Z
 
-- Data time: 2026-12-30T02:23:07Z (UTC)
+- Data time: 2026-12-30T02:31:52Z (UTC)
 - Mode: RESEARCH
 - Rule status: experimental
 
@@ -15,13 +15,13 @@
 - Operator approval: not approved (no_approval)
 - Validation: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - Growth and timing outlook (experimental): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h -1.0% / 7d +1.5%, stablecoin supply 7d +0.4% (2026-12-30T02:23:07Z)
+- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h -1.3% / 7d +1.5%, stablecoin supply 7d +0.4% (2026-12-30T02:31:52Z)
 
 ## Wallet tracking (experimental)
-- Wallets seen: 2745, Followed top wallets: 25 (2026-12-30T02:23:07Z)
+- Wallets seen: 3159, Followed top wallets: 25 (2026-12-30T02:31:52Z)
 | Rank | Wallet | Estimated PnL (USD) | ROI | Win rate | Trades | Confidence |
 |---|---|---|---|---|---|---|
-| 1 | `B2NLwr…YTVi` (solana) | 2,439.92 | +23.2% | null | 2/0 | low |
+| 1 | `B2NLwr…YTVi` (solana) | 2,352.00 | +22.3% | null | 2/0 | low |
 | 2 | `0xd068…39f9` (bsc) | 2,158.67 | +85.3% | null | 1/1 | low |
 | 3 | `0x65ba…0923` (bsc) | 1,875.26 | +93.5% | 100% | 1/1 | low |
 | 4 | `0xb944…bee0` (bsc) | 1,635.58 | +65.8% | null | 1/1 | low |
@@ -30,19 +30,19 @@
 | 7 | `0x9755…9c27` (bsc) | 1,273.42 | +57.8% | 100% | 1/1 | low |
 | 8 | `0x5a41…116e` (bsc) | 1,162.57 | +40.8% | null | 1/1 | low |
 | 9 | `0x6281…d1e3` (bsc) | 921.08 | +72.2% | 100% | 1/1 | low |
-| 10 | `0x50d6…6ef4` (bsc) | 875.82 | +25.9% | 100% | 1/1 | low |
+| 10 | `8oR4Tk…h3n4` (solana) | 878.12 | +193.0% | null | 4/0 | low |
 - Profit is estimated only from buys and sells visible in observed pools; older trades may be missing.
 
 ## Signals in this run (1)
 | Token | Score | Rules | Max size (USD) |
 |---|---|---|---|
-| SOLC | 51 | experimental | 500.00 |
+| 善绵绵 | 54 | experimental | 500.00 |
 
 ## Top risks
 - none
 
 ## Growth and timing outlook for this run's signals
-- SOLC: Not enough completed historical cases yet; no forecast is shown for this signal. (no completed reference cases yet)
+- 善绵绵: Not enough completed historical cases yet; no forecast is shown for this signal. (no completed reference cases yet)
 
 ## LLM view (research text only, not used in scoring)
 - No language-model note recorded for this run.
