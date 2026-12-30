@@ -1,6 +1,6 @@
-# Research report 20261230T110108Z
+# Research report 20261230T113108Z
 
-- Data time: 2026-12-30T11:01:08Z (UTC)
+- Data time: 2026-12-30T11:31:08Z (UTC)
 - Mode: RESEARCH
 - Rule status: experimental
 
@@ -15,32 +15,34 @@
 - Operator approval: not approved (no_approval)
 - Validation: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - Growth and timing outlook (experimental): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h +1.3% / 7d +3.5%, stablecoin supply 7d +0.3% (2026-12-30T11:01:08Z)
+- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h +1.2% / 7d +3.5%, stablecoin supply 7d +0.3% (2026-12-30T11:31:08Z)
 
 ## Wallet tracking (experimental)
-- Wallets seen: 6494, Followed top wallets: 25 (2026-12-30T11:01:08Z)
+- Wallets seen: 6682, Followed top wallets: 25 (2026-12-30T11:31:08Z)
 | Rank | Wallet | Estimated PnL (USD) | ROI | Win rate | Trades | Confidence |
 |---|---|---|---|---|---|---|
 | 1 | `0xd068…39f9` (bsc) | 2,158.67 | +85.3% | null | 1/1 | low |
-| 2 | `5hAgYC…84zM` (solana) | 2,052.07 | +103.3% | null | 3/0 | low |
-| 3 | `8oR4Tk…h3n4` (solana) | 2,036.44 | +447.6% | null | 4/0 | low |
-| 4 | `0x65ba…0923` (bsc) | 1,875.26 | +93.5% | 100% | 1/1 | low |
-| 5 | `6kGZQf…jRpX` (solana) | 1,706.54 | +38.1% | null | 8/0 | low |
-| 6 | `0xb944…bee0` (bsc) | 1,635.58 | +65.8% | null | 1/1 | low |
-| 7 | `MriyaN…Qu7X` (solana) | 1,576.18 | +25.8% | 100% | 40/28 | low |
-| 8 | `0x13b5…e12e` (bsc) | 1,449.98 | +70.3% | null | 1/1 | low |
-| 9 | `0x8e26…d59f` (bsc) | 1,322.51 | +41.0% | 100% | 1/1 | low |
-| 10 | `0x9755…9c27` (bsc) | 1,273.42 | +57.8% | 100% | 1/1 | low |
+| 2 | `0x65ba…0923` (bsc) | 1,875.26 | +93.5% | 100% | 1/1 | low |
+| 3 | `8oR4Tk…h3n4` (solana) | 1,769.06 | +388.8% | null | 4/0 | low |
+| 4 | `0xb944…bee0` (bsc) | 1,635.58 | +65.8% | null | 1/1 | low |
+| 5 | `5hAgYC…84zM` (solana) | 1,618.59 | +81.5% | null | 3/0 | low |
+| 6 | `0x13b5…e12e` (bsc) | 1,449.98 | +70.3% | null | 1/1 | low |
+| 7 | `0x8e26…d59f` (bsc) | 1,322.51 | +41.0% | 100% | 1/1 | low |
+| 8 | `0x9755…9c27` (bsc) | 1,273.42 | +57.8% | 100% | 1/1 | low |
+| 9 | `MriyaN…Qu7X` (solana) | 1,248.08 | +17.9% | 100% | 44/29 | low |
+| 10 | `0x5a41…116e` (bsc) | 1,162.57 | +40.8% | null | 1/1 | low |
 - Profit is estimated only from buys and sells visible in observed pools; older trades may be missing.
 
-## Signals in this run (0)
-- none
+## Signals in this run (1)
+| Token | Score | Rules | Max size (USD) |
+|---|---|---|---|
+| SOLC | 69 | experimental | 500.00 |
 
 ## Top risks
 - none
 
 ## Growth and timing outlook for this run's signals
-- none
+- SOLC: Not enough completed historical cases yet; no forecast is shown for this signal. (no completed reference cases yet)
 
 ## LLM view (research text only, not used in scoring)
 - No language-model note recorded for this run.
