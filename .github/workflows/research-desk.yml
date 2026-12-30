@@ -6,19 +6,24 @@
 # Read and write permissions). The local Ollama model is not reachable from
 # GitHub, so LLM notes are disabled here unless you add a hosted endpoint.
 # This repository is PUBLIC, so GitHub Actions minutes are free and unlimited.
-# Reliability: GitHub cron triggers are most congested at :00 and :30 and
-# can be delayed or skipped there. Therefore (1) each job runs 11 cycles
-# 30 minutes apart (about 5 hours of coverage), staying under GitHub's 6h job
-# limit, and (2) the schedule fires every 10 minutes at off-peak minutes
-# (4,14,24,34,44,54) so a fresh trigger is almost always waiting to start the
-# next job as soon as the current one finishes.
-# If you ever make the repository PRIVATE, set cycles to 1 and cron to
-# "0 * * * *" (hourly) to stay inside the free 2,000 min/month.
+# Reliability: GitHub cron triggers can be delayed or skipped for a long time.
+# Therefore two workflows hand the baton to each other with the event-driven
+# workflow_run trigger (no cron needed): "Research Desk run-once" (this file)
+# completes -> "Research Desk continue" runs -> completes -> this workflow is
+# triggered again by workflow_run, endlessly. Each job runs 11 cycles 30
+# minutes apart (about 5 hours), under GitHub's 6h job
+# limit. Cron still exists only as a backup restart every 10 minutes.
+# If you ever make the repository PRIVATE, set cycles to 1, remove the
+# workflow_run triggers and use an hourly cron to stay inside the free
+# 2,000 min/month.
 name: Research Desk run-once
 
 on:
   schedule:
     - cron: "4,14,24,34,44,54 * * * *"
+  workflow_run:
+    workflows: ["Research Desk continue"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       cycles:
@@ -39,6 +44,7 @@ concurrency:
 
 jobs:
   run-once:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:

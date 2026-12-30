@@ -1,0 +1,51 @@
+# Companion of "Research Desk run-once": starts automatically when that
+# workflow finishes successfully, runs the same 11 research cycles, then its
+# completion triggers "Research Desk run-once" again. This event-driven chain
+# keeps the desk running without depending on GitHub's unreliable cron.
+name: Research Desk continue
+
+on:
+  workflow_run:
+    workflows: ["Research Desk run-once"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-desk
+  cancel-in-progress: false
+
+jobs:
+  run-once:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Disable local-only LLM for the cloud runner
+        run: |
+          python - <<'PY'
+          import yaml
+          cfg = yaml.safe_load(open("config.yaml", encoding="utf-8")) or {}
+          cfg.setdefault("llm", {})["enabled"] = False
+          yaml.safe_dump(cfg, open("/tmp/research-desk-config.yaml", "w", encoding="utf-8"), allow_unicode=True, sort_keys=False)
+          PY
+
+      - name: Run scheduled research cycles
+        env:
+          RESEARCH_DESK_CONFIG: /tmp/research-desk-config.yaml
+          PYTHONIOENCODING: utf-8
+          CYCLES: '11'
+          INTERVAL_SECONDS: '1800'
+        run: bash scripts/cloud_loop.sh
