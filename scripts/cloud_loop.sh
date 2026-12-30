@@ -2,13 +2,14 @@
 # Cloud runner loop: one GitHub Actions job performs several research cycles
 # spaced by INTERVAL_SECONDS (default 1800 = every 30 minutes).
 #
-# Why: GitHub's cron scheduler can delay or skip a scheduled trigger. Running
-# several cycles inside one job, while a newer scheduled run waits in the
-# workflow concurrency queue, keeps the 30-minute cadence even when a trigger
-# is delayed. Each successful cycle commits its own data to the repository.
+# Why: GitHub's cron scheduler can delay or skip a scheduled trigger, mostly at
+# :00 and :30. Running 11 cycles inside one job (about 5 hours, under the 6h
+# job limit) while the workflow schedule fires every 10 minutes at off-peak
+# minutes means a fresh trigger is almost always queued to start the next job
+# right after this one ends. Each successful cycle commits its own data.
 set -u
 
-cycles="${CYCLES:-10}"
+cycles="${CYCLES:-11}"
 interval="${INTERVAL_SECONDS:-1800}"
 case "$cycles" in (*[!0-9]*|'') echo "invalid CYCLES=$cycles"; exit 2;; esac
 case "$interval" in (*[!0-9]*|'') echo "invalid INTERVAL_SECONDS=$interval"; exit 2;; esac
