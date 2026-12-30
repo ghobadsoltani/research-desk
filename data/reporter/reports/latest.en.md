@@ -1,6 +1,6 @@
-# Research report 20261230T015307Z
+# Research report 20261230T022307Z
 
-- Data time: 2026-12-30T01:53:07Z (UTC)
+- Data time: 2026-12-30T02:23:07Z (UTC)
 - Mode: RESEARCH
 - Rule status: experimental
 
@@ -15,13 +15,13 @@
 - Operator approval: not approved (no_approval)
 - Validation: None test trade(s), net None%, win None% (state/rule_registry.json, missing: no_validated_rules)
 - Growth and timing outlook (experimental): +20% in 72h, +50% in 7d, +100% in 7d; peak window 7d, min cases 10.0, exit deadline = 0.75 percentile of time to peak
-- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h -1.5% / 7d +0.3%, stablecoin supply 7d +0.4% (2026-12-30T01:53:07Z)
+- Macro market regime: risk_off, Fear & Greed 10.0 (Extreme Fear), BTC 24h -1.0% / 7d +1.5%, stablecoin supply 7d +0.4% (2026-12-30T02:23:07Z)
 
 ## Wallet tracking (experimental)
-- Wallets seen: 2640, Followed top wallets: 25 (2026-12-30T01:53:07Z)
+- Wallets seen: 2745, Followed top wallets: 25 (2026-12-30T02:23:07Z)
 | Rank | Wallet | Estimated PnL (USD) | ROI | Win rate | Trades | Confidence |
 |---|---|---|---|---|---|---|
-| 1 | `B2NLwr…YTVi` (solana) | 2,586.08 | +24.6% | null | 2/0 | low |
+| 1 | `B2NLwr…YTVi` (solana) | 2,439.92 | +23.2% | null | 2/0 | low |
 | 2 | `0xd068…39f9` (bsc) | 2,158.67 | +85.3% | null | 1/1 | low |
 | 3 | `0x65ba…0923` (bsc) | 1,875.26 | +93.5% | 100% | 1/1 | low |
 | 4 | `0xb944…bee0` (bsc) | 1,635.58 | +65.8% | null | 1/1 | low |
@@ -33,14 +33,16 @@
 | 10 | `0x50d6…6ef4` (bsc) | 875.82 | +25.9% | 100% | 1/1 | low |
 - Profit is estimated only from buys and sells visible in observed pools; older trades may be missing.
 
-## Signals in this run (0)
-- none
+## Signals in this run (1)
+| Token | Score | Rules | Max size (USD) |
+|---|---|---|---|
+| SOLC | 51 | experimental | 500.00 |
 
 ## Top risks
 - none
 
 ## Growth and timing outlook for this run's signals
-- none
+- SOLC: Not enough completed historical cases yet; no forecast is shown for this signal. (no completed reference cases yet)
 
 ## LLM view (research text only, not used in scoring)
 - No language-model note recorded for this run.

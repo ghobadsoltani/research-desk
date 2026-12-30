@@ -1,13 +1,13 @@
 {
-  "as_of_ts": "2026-12-30T01:53:07Z",
+  "as_of_ts": "2026-12-30T02:23:07Z",
   "bot_payload": "/home/runner/work/research-desk/research-desk/data/strategy/bot_payload.json",
   "capital_manager": {
     "approved": 0,
     "rejected": 0
   },
   "collector": {
-    "approved": 43,
-    "rejected": 82
+    "approved": 44,
+    "rejected": 81
   },
   "exit_strategist": {
     "approved": 0,
@@ -22,14 +22,14 @@
     "rejected": 1
   },
   "market": {
-    "approved": 3,
-    "rejected": 4
+    "approved": 2,
+    "rejected": 5
   },
   "market_regime": {
-    "btc_24h_change_pct": -1.5372,
+    "btc_24h_change_pct": -1.0474,
     "fear_greed": 10.0,
     "risk_regime": "risk_off",
-    "stablecoin_change_7d_pct": 0.3666,
+    "stablecoin_change_7d_pct": 0.3532,
     "status": "ok"
   },
   "mode": "RESEARCH",
@@ -46,12 +46,12 @@
     "rejected": 0
   },
   "rule_status": "experimental",
-  "run_id": "20261230T015307Z",
+  "run_id": "20261230T022307Z",
   "security": {
     "approved": 1,
     "rejected": 6
   },
-  "signals": 0,
+  "signals": 1,
   "social": {
     "approved": 0,
     "rejected": 7
@@ -74,11 +74,11 @@
   },
   "validated_rule_ids": [],
   "wallets": {
-    "eligible": 731,
+    "eligible": 770,
     "status": "ok",
     "top": 25,
-    "trades_new": 563,
-    "trades_total": 8341,
-    "wallets_seen": 2640
+    "trades_new": 574,
+    "trades_total": 8915,
+    "wallets_seen": 2745
   }
 }
