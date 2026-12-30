@@ -6,7 +6,7 @@
     "approved_ts": null,
     "reason": "no_approval"
   },
-  "composed_ts": "2026-12-30T19:09:30Z",
+  "composed_ts": "2026-12-30T19:39:30Z",
   "disclaimer": "not financial advice",
   "entry": {
     "active_rules": [],
@@ -107,7 +107,7 @@
   },
   "mode": "RESEARCH",
   "provenance": {
-    "as_of_ts": "2026-12-30T19:09:30Z",
+    "as_of_ts": "2026-12-30T19:39:30Z",
     "registry_generated_ts": "2026-12-28T19:03:09Z",
     "registry_run_id": "20261228T190309Z",
     "source": "state/rule_registry.json and config.yaml"
